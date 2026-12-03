@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Controle Financeiro Familiar">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10b981"/><stop offset="1" stop-color="#064e3b"/></linearGradient></defs>
+  <rect width="512" height="512" rx="118" fill="#050807"/>
+  <rect x="32" y="32" width="448" height="448" rx="101" fill="url(#bg)"/>
+  <path d="M256 99 381 147v104c0 83-53 130-125 162-72-32-125-79-125-162V147z" fill="none" stroke="#03140d" stroke-width="32" stroke-linejoin="round"/>
+  <path d="m187 256 48 48 96-104" fill="none" stroke="#03140d" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

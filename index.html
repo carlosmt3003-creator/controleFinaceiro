@@ -1,45 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0c0e">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Controle de Finanças</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050807">
+  <meta name="description" content="Sistema completo de gestão financeira familiar: receitas, despesas, cartões, dívidas, orçamento, auditoria e reserva — com dados salvos no navegador.">
+  <title>Controle Financeiro Familiar</title>
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpath d='M32 12 48 18v13c0 11-7 17-16 21-9-4-16-10-16-21V18z' fill='none' stroke='%2305120d' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m24 32 6 6 11-11' fill='none' stroke='%2305120d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="app">
-    <aside class="menu">
-      <div class="marca">Controle<br>de Finanças</div>
-      <nav aria-label="Seções">
-        <button data-a="nav" data-v="visao"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Visão geral</span></button>
-        <button data-a="nav" data-v="receitas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Receitas</span></button>
-        <button data-a="nav" data-v="despesas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg><span>Despesas</span></button>
-        <button data-a="nav" data-v="cartoes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>Cartões</span></button>
-        <button data-a="nav" data-v="contas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg><span>Contas</span></button>
-        <button data-a="nav" data-v="dividas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg><span>Dívidas</span></button>
-        <button data-a="nav" data-v="orcamento"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Orçamento</span></button>
-        <button data-a="nav" data-v="relatorios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Relatórios</span></button>
-        <button data-a="nav" data-v="config"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Configurações</span></button>
-      </nav>
-    </aside>
-    <div class="conteudo">
-      <header class="topo">
-        <h1 id="titulo">Visão geral</h1>
-        <input type="month" id="mes" aria-label="Mês e ano">
-      </header>
-      <main id="view" aria-live="polite">
-        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal"></aside>
+
+    <div class="main">
+      <div class="topo-celular">
+        <div class="topo-marca">
+          <div class="marca-simbolo" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Controle Financeiro</strong>
+            <span>Familiar</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-menu aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <main id="view" role="main">
+        <div class="pagina">
+          <div class="card">
+            <div class="card-corpo">
+              <p class="texto-suave">Carregando seus dados financeiros…</p>
+            </div>
+          </div>
+        </div>
       </main>
     </div>
   </div>
-  <dialog id="modal"></dialog>
-  <div id="toasts" role="status"></div>
+
+  <nav class="bottom-nav" id="bottomnav" aria-label="Navegação inferior"></nav>
+  <div id="mais-sheet" hidden></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center;color:#e9f3ee;font-family:system-ui">
+      Este sistema precisa de JavaScript ativado para funcionar.
+    </div>
+  </noscript>
+
+  <!-- Camada de dados -->
+  <script src="database.js"></script>
+  <script src="charts.js"></script>
+  <!-- Núcleo -->
   <script src="app.js"></script>
+  <!-- Módulos -->
+  <script src="dashboard.js"></script>
+  <script src="receitas.js"></script>
+  <script src="despesas.js"></script>
+  <script src="cartoes.js"></script>
+  <script src="contas.js"></script>
+  <script src="dividas.js"></script>
+  <script src="orcamento.js"></script>
+  <script src="tesourao.js"></script>
+  <script src="reserva.js"></script>
+  <script src="auditoria.js"></script>
+  <script src="relatorios.js"></script>
+  <script src="backup.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>
